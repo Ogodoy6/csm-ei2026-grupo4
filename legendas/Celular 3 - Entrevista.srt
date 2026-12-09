@@ -1,0 +1,104 @@
+1
+00:00:00,270 --> 00:00:03,930
+Boa noite pessoal, estou aqui com o Kaique
+no evento de Inovação das Engenharias.
+
+2
+00:00:04,490 --> 00:00:07,813
+E, Kaique, você poderia nos dizer
+brevemente sobre o seu trabalho e qual
+
+3
+00:00:07,813 --> 00:00:09,290
+problema ele resolve, por favor?
+
+4
+00:00:09,670 --> 00:00:13,385
+Claro. O nosso trabalho procura unir
+segurança do trabalho com inteligência
+
+5
+00:00:13,385 --> 00:00:14,585
+artificial.
+
+6
+00:00:15,010 --> 00:00:19,181
+A ideia principal é que a gente use a IA
+para auxiliar o técnico de segurança do
+
+7
+00:00:19,181 --> 00:00:20,030
+trabalho,
+
+8
+00:00:20,030 --> 00:00:24,991
+fazer um mapeamento dos riscos daquele
+ambiente através de fotos e aí enviando
+
+9
+00:00:24,991 --> 00:00:26,390
+essas fotos para a IA,
+
+10
+00:00:26,390 --> 00:00:31,638
+ela vai fazer uma análise e um relatório
+completo baseado nas normas
+
+11
+00:00:31,638 --> 00:00:32,950
+regulamentadoras.
+
+12
+00:00:33,370 --> 00:00:40,252
+E esse é o intuito, facilitar e melhorar a
+mitigação de riscos no dia a dia das
+
+13
+00:00:40,252 --> 00:00:41,310
+indústrias,
+
+14
+00:00:41,310 --> 00:00:45,630
+e reduzir o número de acidentes de
+trabalho. Hoje, só para trazer um número,
+
+15
+00:00:45,630 --> 00:00:46,710
+em 2025, no Brasil,
+
+16
+00:00:46,830 --> 00:00:53,044
+houve mais de 800 mil acidentes de
+trabalho. Então esses 800 mil acidentes de
+
+17
+00:00:53,044 --> 00:00:53,690
+trabalho
+
+18
+00:00:53,690 --> 00:00:58,778
+tiveram mais de 3.600 óbitos. Então, hoje
+é um problema no Brasil, no mercado de
+
+19
+00:00:58,778 --> 00:00:59,630
+trabalho,
+
+20
+00:00:59,630 --> 00:01:04,168
+e a ideia é trazer a IA para facilitar
+todo esse processo e reduzir esse risco e
+
+21
+00:01:04,168 --> 00:01:05,870
+também diminuir esses números,
+
+22
+00:01:05,990 --> 00:01:07,290
+porque hoje ainda está muito alto.
+
+23
+00:01:07,790 --> 00:01:10,930
+Entendi. Então é isso, pessoal. Muito
+obrigado. Boa noite.
+

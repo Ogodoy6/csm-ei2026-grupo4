@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:05,220
+Do seu projeto, acho que não precisa
+apresentar inteiro, só o resumo. O
+
+2
+00:00:05,220 --> 00:00:07,940
+problema principal que ele resolve...
+
+3
+00:00:07,940 --> 00:00:09,140
+Claro, pode ser.
+
+4
+00:00:13,180 --> 00:00:15,940
+Eu preciso fazer a entrevista mesmo?
+
+5
+00:00:17,320 --> 00:00:19,060
+É só o resumo...
+
+6
+00:00:19,580 --> 00:00:21,300
+É um resumo rápido, então...
+
+7
+00:00:21,300 --> 00:00:22,320
+Tá aqui.
+
+8
+00:00:22,320 --> 00:00:23,480
+Pode começar?
+
+9
+00:00:23,480 --> 00:00:26,020
+Ele é um detector de se o leite está
+estragado ou se ele não está estragado,
+
+10
+00:00:26,460 --> 00:00:31,040
+funcionando a partir da determinação de
+coloração por pH,
+
+11
+00:00:31,200 --> 00:00:35,120
+funcionando a partir de uma determinação
+de coloração por pH,
+
+12
+00:00:35,380 --> 00:00:41,200
+determinando assim se o leite está próprio
+ou impróprio para consumo.
+
+13
+00:00:42,760 --> 00:00:46,000
+Nosso produto está saindo na faixa de 40
+reais,
+
+14
+00:00:46,520 --> 00:00:48,128
+que é um valor próximo ao preço de
+fabricação, e ele ajuda a determinar se o
+
+15
+00:00:48,128 --> 00:00:48,720
+leite está estragado ou não,
+
+16
+00:00:48,720 --> 00:00:56,140
+próprio para a sua saúde.
+
+17
+00:00:56,200 --> 00:00:57,280
+próprio para a sua saúde.
+

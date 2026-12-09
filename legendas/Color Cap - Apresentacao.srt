@@ -1,0 +1,302 @@
+1
+00:00:01,070 --> 00:00:02,890
+Vou iniciar a gravação aqui no primeiro
+grupo.
+
+2
+00:00:03,750 --> 00:00:05,430
+Explica o seu trabalho pra gente.
+
+3
+00:00:06,010 --> 00:00:07,270
+A gente...
+
+4
+00:00:07,270 --> 00:00:10,790
+O nosso projeto se chama Color Cap.
+
+5
+00:00:11,110 --> 00:00:15,450
+A ideia foi feita em conjunto com uma
+cooperativa chamada Reviravolta,
+
+6
+00:00:15,470 --> 00:00:19,970
+que é um processo de separação e retirada
+de tampinhas de garrafa.
+
+7
+00:00:21,090 --> 00:00:24,310
+Então a gente entrou em contato com essa
+cooperativa de reciclagem,
+
+8
+00:00:24,850 --> 00:00:28,070
+e a gente viu que atualmente o processo de
+remoção de tampinhas
+
+9
+00:00:28,070 --> 00:00:30,390
+é feito por uma máquina que é uma coisa
+bem cara,
+
+10
+00:00:30,650 --> 00:00:32,370
+com um tanque de água cheio, né?
+
+11
+00:00:33,170 --> 00:00:37,378
+Coloca as garrafas lá dentro, e ela vai
+fazer essa retirada de tampinhas de forma
+
+12
+00:00:37,378 --> 00:00:38,150
+automática,
+
+13
+00:00:38,150 --> 00:00:40,470
+mas isso é muito caro, muito custoso,
+muito espaçoso
+
+14
+00:00:40,610 --> 00:00:43,870
+para as cooperativas, que não têm um valor
+tão grande para gastar.
+
+15
+00:00:44,030 --> 00:00:45,650
+Então a ideia é simplificar esse processo
+
+16
+00:00:46,250 --> 00:00:51,030
+e fazer a remoção das tampinhas, das
+garrafas, de forma automatizada.
+
+17
+00:00:51,510 --> 00:00:56,950
+A gente fez um levantamento: o saco de um
+quilo de tampinhas de várias cores juntas
+
+18
+00:00:56,950 --> 00:00:58,770
+custa no mercado em média um e quarenta.
+
+19
+00:01:00,090 --> 00:01:03,750
+As tampinhas separadas por cores custam
+dois e cinquenta.
+
+20
+00:01:04,310 --> 00:01:07,730
+Então o tempo de retorno do investimento
+do produto é bem rápido,
+
+21
+00:01:08,090 --> 00:01:10,370
+e, futuramente, esse valor vai inteiro
+para a cooperativa.
+
+22
+00:01:11,650 --> 00:01:15,150
+Legal. Você consegue explicar um pouco de
+como ele funciona na prática,
+
+23
+00:01:15,750 --> 00:01:18,150
+como é que vocês construíram isso, quanto
+tempo levou?
+
+24
+00:01:19,790 --> 00:01:22,150
+Perfeito. Foi durante as aulas de Inovação
+em Engenharia,
+
+25
+00:01:22,630 --> 00:01:24,690
+então a gente teve um mês e meio, dois
+meses,
+
+26
+00:01:25,190 --> 00:01:27,970
+desde a concepção, as entrevistas, todo
+esse processo,
+
+27
+00:01:28,110 --> 00:01:31,190
+e ele é um projeto que funciona assim.
+
+28
+00:01:31,610 --> 00:01:35,224
+A gente coloca a garrafa aqui, e eu vou
+explicar mais na frente como isso
+
+29
+00:01:35,224 --> 00:01:36,230
+funciona,
+
+30
+00:01:36,230 --> 00:01:38,990
+e ele vai fazer a detecção, se tem a
+tampinha,
+
+31
+00:01:39,190 --> 00:01:43,350
+ele vai fazer a detecção por cor, que tem
+um sensorzinho que faz isso,
+
+32
+00:01:45,270 --> 00:01:48,870
+e vai direcionar para a caixinha certa,
+dependendo da cor.
+
+33
+00:01:50,310 --> 00:01:52,710
+[trecho pouco audível]
+
+34
+00:01:52,710 --> 00:01:54,250
+e aí eu vou explicar por quê. – Legal.
+
+35
+00:01:54,450 --> 00:01:57,330
+A gente tem uma peça que está aqui atrás,
+que chama driver.
+
+36
+00:01:58,890 --> 00:02:01,790
+[trecho pouco audível]
+
+37
+00:02:04,550 --> 00:02:06,490
+[trecho pouco audível]
+
+38
+00:02:06,630 --> 00:02:09,950
+[trecho pouco audível]
+
+39
+00:02:10,530 --> 00:02:13,650
+e aí acabou que ele não estava fazendo o
+desrosqueamento,
+
+40
+00:02:14,150 --> 00:02:16,070
+mas ele faz a seleção por cor.
+
+41
+00:02:16,950 --> 00:02:20,130
+No geral, de planos futuros, é fazer o
+desrosqueamento
+
+42
+00:02:20,130 --> 00:02:22,970
+e também ter uma esteira automatizada de
+garrafas.
+
+43
+00:02:23,530 --> 00:02:28,610
+Então, sei lá, eu começo o meu dia às 8
+horas da manhã,
+
+44
+00:02:28,750 --> 00:02:31,610
+[trecho pouco audível]
+
+45
+00:02:31,930 --> 00:02:34,410
+durante o processo de garrafas, durante
+todo o dia,
+
+46
+00:02:34,670 --> 00:02:36,130
+você não tem que interferir.
+
+47
+00:02:36,230 --> 00:02:37,890
+Vai ser muito mais rápido, muito mais...
+
+48
+00:02:38,050 --> 00:02:39,170
+muito menos custoso
+
+49
+00:02:39,590 --> 00:02:40,790
+e vai ser muito mais fantástico.
+
+50
+00:02:41,950 --> 00:02:43,930
+Achei super interessante.
+
+51
+00:02:44,550 --> 00:02:46,150
+Eu entendi a parte de desrosquear aqui,
+
+52
+00:02:46,410 --> 00:02:47,270
+até aí está tudo claro,
+
+53
+00:02:47,270 --> 00:02:49,370
+só a parte que eu não entendi muito:
+
+54
+00:02:49,630 --> 00:02:51,430
+a parte da garrafa chegar aqui,
+
+55
+00:02:51,650 --> 00:02:53,990
+como que as garrafas vão chegar uma atrás
+da outra?
+
+56
+00:02:54,190 --> 00:02:55,290
+Não precisa ficar alguém lá?
+
+57
+00:02:55,290 --> 00:02:56,790
+[trecho pouco audível]
+
+58
+00:02:56,790 --> 00:03:00,690
+É um processo semiautomático,
+
+59
+00:03:00,990 --> 00:03:04,250
+e isso vai muito por conta do tempo que a
+gente teve para desenvolver,
+
+60
+00:03:04,650 --> 00:03:07,130
+mas futuramente, numa versão 2, versão 3,
+
+61
+00:03:07,250 --> 00:03:10,470
+enfim, ter uma esteira automatizada de
+garrafas,
+
+62
+00:03:10,950 --> 00:03:12,690
+então ela vai ter todo esse processo
+automático,
+
+63
+00:03:12,770 --> 00:03:13,970
+vai ser aquilo que eu falei:
+
+64
+00:03:13,970 --> 00:03:15,590
+começa às 6 horas, termina às 8,
+
+65
+00:03:15,730 --> 00:03:18,090
+ninguém tem que interferir. Atualmente não
+faz isso.
+
+66
+00:03:19,650 --> 00:03:21,330
+Não, perfeito, ficou muito claro aqui.
+
+67
+00:03:21,690 --> 00:03:22,730
+Obrigado, Luiz, pelo projeto.
+
