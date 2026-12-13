@@ -2,9 +2,22 @@
 
 Produção Final da disciplina **ESFI001 – Codificação de Sinais Multimídia** (UFABC, 2026.3), prof. Celso Kurashima.
 
-**Integrantes:** [Integrante 1] · [Integrante 2] · [Integrante 3] · [Integrante 4]
+**Integrantes:**
 
-**Relatório em página web (Google Sites):** [link do Google Sites]
+| Nome | RA |
+|---|---|
+| Samuel Batista da Silva | 11202421123 |
+| Guilherme Godoy de Genaro | 11202322275 |
+| Giovanna Seminatti Olmos | 11202322274 |
+| Murilo Fukushima Rodrigues | 11202420717 |
+| Samuel Carvalho Tiburcio | 11202420376 |
+| Rodrigo Bomfim Carvalho de Almeida | 11202230253 |
+
+**Relatório em página web (Google Sites):** https://sites.google.com/view/csm20263grupo4na2
+
+**Vídeos legendados (pasta no Google Drive):** https://drive.google.com/drive/folders/1ARiAL4KkUudnS12mbFDPGwJtyM6TXvD9
+
+**Apresentação em slides:** https://claude.ai/artifact/UMxV7CduAg1uaZoXzUQCzc
 
 ---
 
@@ -21,14 +34,14 @@ Cobrir em vídeo e áudio a **Feira de Inovação da Engenharia (EI2026)**, em 0
 
 | # | Vídeo | Duração | Origem | Link |
 |---|-------|---------|--------|------|
-| 1 | Color Cap – apresentação | 3:24 | Câmera | [link] |
-| 2 | AulaDesk – entrevista (arquivo `DrenIT - Entrevista`) | 1:16 | Câmera + gravador | [link] |
-| 3 | Ambiente da feira | 0:53 | Câmera | [link] |
-| 4 | Entrevista com visitante (Manoela) | 1:19 | Celular | [link] |
-| 5 | Entrevista com o prof. Francisco Comarú | 2:15 | Celular | [link] |
-| 6 | Segurança do trabalho com IA (Kaique) | 1:13 | Celular | [link] |
-| 7 | LactiSense – estande 05 | 1:02 | Celular | [link] |
-| 8 | Achei – apresentação | 3:13 | Celular | [link] |
+| 1 | Color Cap – apresentação | 3:24 | Câmera | [assistir](https://drive.google.com/file/d/1bJEZXeeVKmlnUjVr3drJnscGybyt93ye/view) |
+| 2 | AulaDesk – entrevista (arquivo `DrenIT - Entrevista`) | 1:16 | Câmera + gravador | [assistir](https://drive.google.com/file/d/1EtRSnFqEx0TQ_1FfcHBzW3z5loHNRkog/view) |
+| 3 | Ambiente da feira | 0:53 | Câmera | [assistir](https://drive.google.com/file/d/1HYIqDWyVZRVlhqzmNqJvoAZh5hS84s4Y/view) |
+| 4 | Entrevista com visitante (Manoela) | 1:19 | Celular | [assistir](https://drive.google.com/file/d/12QCxrqptn0jIKqtbAD7_t6Z7gR6sfaYG/view) |
+| 5 | Entrevista com o prof. Francisco Comarú | 2:15 | Celular | [assistir](https://drive.google.com/file/d/142FtW-m5ljeGU3jr0KM2g0Hj4CVS6hVO/view) |
+| 6 | Segurança do trabalho com IA (Kaique) | 1:13 | Celular | [assistir](https://drive.google.com/file/d/1yxGpEZv8Yvy0d2Md1QBqVwBVUe17lxIz/view) |
+| 7 | LactiSense – estande 05 | 1:02 | Celular | [assistir](https://drive.google.com/file/d/1jVznmBRBPUV4RwO1o-5Qx5iQEcCrCWe2/view) |
+| 8 | Achei – apresentação | 3:13 | Celular | [assistir](https://drive.google.com/file/d/1r7rTD5I_A3y4rL81JSpJOzaqLwfwUKlx/view) |
 
 Total: **8 vídeos, ≈ 14,5 minutos**, todos legendados. Os arquivos `.srt` estão em [`legendas/`](legendas/).
 
@@ -99,4 +112,4 @@ legendas/   arquivos .srt revisados dos 8 vídeos
 scripts/    sincronia.py · legendas.py · taxa_de_bits.py
 ```
 
-Os vídeos (centenas de MB cada) não ficam no repositório por causa do limite de tamanho do GitHub; os links estão na tabela da seção 2.
+Os vídeos não ficam no repositório por causa do limite de tamanho do GitHub. Eles estão no Google Drive, em versão 720p (H.264, CRF 25) para assistir online; os links estão na tabela da seção 2.
