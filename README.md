@@ -105,11 +105,31 @@ Exportar com taxa acima da do original não recupera qualidade: só aumenta o ar
 - **Qualidade não é taxa de bits:** o codec e o modo de controle de taxa importam mais que o número de Mbit/s.
 - **Acessibilidade dá trabalho:** a transcrição automática acelera, mas só a revisão humana deixa a legenda confiável.
 
+## 9. Experimento de codificação: H.264 × H.265 × AV1
+
+Para medir na prática o ganho dos codecs mais novos, codificamos **o mesmo trecho de 8 s da apresentação do Color Cap** (1280×720, sem compressão como referência) com três codecs, variando o CRF, e medimos a taxa de bits e a qualidade objetiva (**PSNR do canal Y** e **SSIM**) contra o original — script [`scripts/comparacao_codecs.py`](scripts/comparacao_codecs.py), resultados em [`experimento/`](experimento/).
+
+![Curvas taxa-distorção](experimento/curvas_rd.png)
+
+| Codec | Taxa de bits | PSNR-Y | SSIM | Tempo de codificação |
+|-------|-------------:|-------:|-----:|---------------------:|
+| H.264 (x264, CRF 33) | 373 kbit/s | 37,5 dB | 0,968 | 2,1 s |
+| H.265 (x265, CRF 30) | 355 kbit/s | 40,0 dB | 0,975 | 8,6 s |
+| AV1 (SVT-AV1, CRF 49) | 276 kbit/s | 40,6 dB | 0,977 | 7,6 s |
+
+- **BD-rate em relação ao H.264 (PSNR-Y):** H.265 **−50,4%** e AV1 **−66,4%** — ou seja, para a mesma qualidade, o H.265 precisou de cerca de metade dos bits e o AV1 de cerca de um terço.
+- Na mesma faixa de ~360 kbit/s, o H.265 ganhou **+2,5 dB** de PSNR sobre o H.264; o AV1 foi ainda melhor gastando 26% menos bits.
+- O preço é a complexidade: com o mesmo preset (*medium*), o x265 levou de 3 a 5 vezes mais tempo que o x264 para codificar o mesmo trecho.
+- Por que entregamos em H.264 mesmo assim? Compatibilidade: é o único dos três que toca em praticamente qualquer navegador, celular e TV sem conversão.
+
+![Comparação visual em ~300 kbit/s](experimento/comparacao_visual.png)
+
 ## Estrutura do repositório
 
 ```
 legendas/   arquivos .srt revisados dos 8 vídeos
-scripts/    sincronia.py · legendas.py · taxa_de_bits.py
+scripts/    sincronia.py · legendas.py · taxa_de_bits.py · comparacao_codecs.py
+experimento/ curvas taxa-distorção, comparação visual e resultados (.csv)
 ```
 
 Os vídeos não ficam no repositório por causa do limite de tamanho do GitHub. Eles estão no Google Drive, em versão 720p (H.264, CRF 25) para assistir online; os links estão na tabela da seção 2.
