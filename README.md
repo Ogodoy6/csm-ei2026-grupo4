@@ -17,6 +17,8 @@ Produção Final da disciplina **ESFI001 – Codificação de Sinais Multimídia
 
 **Vídeos legendados (pasta no Google Drive):** https://drive.google.com/drive/folders/1ARiAL4KkUudnS12mbFDPGwJtyM6TXvD9
 
+**Resultados experimentais (GitHub Pages):** https://ogodoy6.github.io/csm-ei2026-grupo4/
+
 **Apresentação em slides:** https://claude.ai/artifact/UMxV7CduAg1uaZoXzUQCzc
 
 ---
@@ -35,8 +37,8 @@ Cobrir em vídeo e áudio a **Feira de Inovação da Engenharia (EI2026)**, em 0
 | # | Vídeo | Duração | Origem | Link |
 |---|-------|---------|--------|------|
 | 1 | Color Cap – apresentação | 3:24 | Câmera | [assistir](https://drive.google.com/file/d/1bJEZXeeVKmlnUjVr3drJnscGybyt93ye/view) |
-| 2 | AulaDesk – entrevista (arquivo `DrenIT - Entrevista`) | 1:16 | Câmera + gravador | [assistir](https://drive.google.com/file/d/1EtRSnFqEx0TQ_1FfcHBzW3z5loHNRkog/view) |
-| 3 | Ambiente da feira | 0:53 | Câmera | [assistir](https://drive.google.com/file/d/1HYIqDWyVZRVlhqzmNqJvoAZh5hS84s4Y/view) |
+| 2 | AulaDesk – entrevista | 1:16 | Câmera + gravador | [assistir](https://drive.google.com/file/d/1ATqIeURZXOtH5apllQvKGq1vGT9fB0b3/view) |
+| 3 | Ambiente da feira | 0:53 | Câmera | [assistir](https://drive.google.com/file/d/1kp_NIYGA1JoL0E5eHEWuOQ6XTr8-xB_Q/view) |
 | 4 | Entrevista com visitante (Manoela) | 1:19 | Celular | [assistir](https://drive.google.com/file/d/12QCxrqptn0jIKqtbAD7_t6Z7gR6sfaYG/view) |
 | 5 | Entrevista com o prof. Francisco Comarú | 2:15 | Celular | [assistir](https://drive.google.com/file/d/142FtW-m5ljeGU3jr0KM2g0Hj4CVS6hVO/view) |
 | 6 | Segurança do trabalho com IA (Kaique) | 1:13 | Celular | [assistir](https://drive.google.com/file/d/1yxGpEZv8Yvy0d2Md1QBqVwBVUe17lxIz/view) |
@@ -105,11 +107,42 @@ Exportar com taxa acima da do original não recupera qualidade: só aumenta o ar
 - **Qualidade não é taxa de bits:** o codec e o modo de controle de taxa importam mais que o número de Mbit/s.
 - **Acessibilidade dá trabalho:** a transcrição automática acelera, mas só a revisão humana deixa a legenda confiável.
 
-## 9. Experimento de codificação: H.264 × H.265 × AV1
+## 9. Resultados experimentais
+
+Página completa, com tabelas, figuras e áudios para ouvir: **https://ogodoy6.github.io/csm-ei2026-grupo4/** (código em [`docs/`](docs/)).
+
+### 9.1 Loudness dos vídeos entregues
+
+Medição com `ffmpeg -af ebur128=peak=true` em cada vídeo final ([`experimento/loudness_entregas.csv`](experimento/loudness_entregas.csv)). A primeira medição revelou dois erros de exportação: o vídeo de **ambiente estava mudo** (−91 dB) e a entrevista do **AulaDesk estava em −17,6 LUFS**. Os dois foram refeitos; agora os oito vídeos estão a no máximo 0,2 LU do alvo (−14 LUFS nas falas, −16 LUFS no ambiente), com pico verdadeiro entre −1,1 e −2,9 dBTP.
+
+### 9.2 Áudio espacial (FOA) na entrevista do AulaDesk
+
+Direção de chegada pelo vetor intensidade (200 Hz–4 kHz) e decodificação binaural com HRTF KEMAR, como no Lab 6 ([`scripts/foa_doa.py`](scripts/foa_doa.py), [`scripts/foa_render.py`](scripts/foa_render.py)).
+
+![Direção de chegada FOA](docs/fig/foa_auladesk_doa.png)
+
+- O entrevistador aparece atrás do gravador (≈ 170°) e o expositor à frente-direita (**−32°**).
+- Girando o campo em 90°, 180° e 270°, o pico andou 89°, 90° e 90°, e a diferença de nível binaural L−R trocou de sinal com o lado da fonte (−4,1 / +4,9 / +4,0 / −5,2 dB).
+
+### 9.3 Codificação de áudio com perdas: MP3 × AAC × Opus
+
+20 s de voz da feira (PCM 48 kHz) em 24, 48 e 96 kbit/s ([`scripts/codificacao_audio.py`](scripts/codificacao_audio.py), [`experimento/metricas_audio.csv`](experimento/metricas_audio.csv)).
+
+| Codec a 24 kbit/s | Taxa efetiva | Tamanho | Banda até | SNR de forma de onda |
+|---|---:|---:|---:|---:|
+| MP3 | 32,2 kbit/s (mínimo do LAME) | 80 397 B | 4,7 kHz | 10,7 dB |
+| AAC | 25,8 kbit/s | 64 466 B | 3,3 kHz | 4,8 dB |
+| Opus | 26,2 kbit/s | 65 596 B | 15,7 kHz | 4,8 dB |
+
+![Espectrogramas a 24 kbit/s](docs/fig/audio_espectrogramas.png)
+
+No mesmo tamanho de arquivo, o Opus mantém a banda da voz até ~15,6 kHz, enquanto MP3 e AAC cortam acima de 4,7 e 3,3 kHz. Como no Lab 4, a SNR de forma de onda não acompanha a qualidade percebida.
+
+### 9.4 Codificação de vídeo: H.264 × H.265 × AV1
 
 Para medir na prática o ganho dos codecs mais novos, codificamos **o mesmo trecho de 8 s da apresentação do Color Cap** (1280×720, sem compressão como referência) com três codecs, variando o CRF, e medimos a taxa de bits e a qualidade objetiva (**PSNR do canal Y** e **SSIM**) contra o original — script [`scripts/comparacao_codecs.py`](scripts/comparacao_codecs.py), resultados em [`experimento/`](experimento/).
 
-![Curvas taxa-distorção](experimento/curvas_rd.png)
+![Curvas taxa-distorção](docs/fig/curvas_rd.png)
 
 | Codec | Taxa de bits | PSNR-Y | SSIM | Tempo de codificação |
 |-------|-------------:|-------:|-----:|---------------------:|
@@ -122,14 +155,16 @@ Para medir na prática o ganho dos codecs mais novos, codificamos **o mesmo trec
 - O preço é a complexidade: com o mesmo preset (*medium*), o x265 levou de 3 a 5 vezes mais tempo que o x264 para codificar o mesmo trecho.
 - Por que entregamos em H.264 mesmo assim? Compatibilidade: é o único dos três que toca em praticamente qualquer navegador, celular e TV sem conversão.
 
-![Comparação visual em ~300 kbit/s](experimento/comparacao_visual.png)
+![Comparação visual em ~300 kbit/s](docs/fig/comparacao_visual.png)
 
 ## Estrutura do repositório
 
 ```
 legendas/   arquivos .srt revisados dos 8 vídeos
+docs/       página de resultados (GitHub Pages): index.html, fig/, media/
 scripts/    sincronia.py · legendas.py · taxa_de_bits.py · comparacao_codecs.py
-experimento/ curvas taxa-distorção, comparação visual e resultados (.csv)
+            codificacao_audio.py · foa_doa.py · foa_render.py
+experimento/ dados dos experimentos (.csv, .json) e figuras do vídeo
 ```
 
 Os vídeos não ficam no repositório por causa do limite de tamanho do GitHub. Eles estão no Google Drive, em versão 720p (H.264, CRF 25) para assistir online; os links estão na tabela da seção 2.
