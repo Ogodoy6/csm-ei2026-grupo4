@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultados experimentais – Cobertura EI2026 – Grupo 4 NA2</title>
+<style>
+  :root { --ink:#1f2328; --mut:#5b636b; --line:#e3e6ea; --acc:#c0392b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; color:var(--ink); line-height:1.55; font-size:15px; background:#fff; }
+  header { background:#14213d; color:#f6f4ef; padding:28px 20px; }
+  header h1 { margin:0 0 6px; font-size:26px; }
+  header p { margin:0; color:#c9d3e0; }
+  nav { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); padding:8px 20px; font-size:14px; z-index:2; }
+  nav a { color:var(--acc); text-decoration:none; margin-right:14px; white-space:nowrap; }
+  main { max-width:980px; margin:0 auto; padding:10px 20px 40px; }
+  h2 { font-size:22px; margin:36px 0 8px; padding-top:8px; border-top:2px solid var(--line); }
+  h3 { font-size:17px; margin:22px 0 6px; }
+  table { border-collapse:collapse; width:100%; margin:10px 0 14px; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:6px 8px; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  th { background:#f5f6f8; }
+  figure { margin:14px 0; }
+  figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:4px; }
+  figcaption { font-style:italic; color:var(--mut); font-size:13px; margin-top:4px; }
+  .box { background:#f7f8fa; border-left:4px solid #257de0; padding:8px 12px; margin:10px 0; }
+  .box.mc { border-left-color:var(--acc); }
+  .box b { display:block; margin-bottom:2px; }
+  .players { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:10px 18px; margin:8px 0 12px; }
+  .players div { font-size:14px; }
+  audio { width:100%; }
+  code { background:#f2f3f5; padding:1px 4px; border-radius:3px; font-size:13px; }
+  .note { color:var(--mut); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Resultados experimentais da cobertura da EI2026</h1>
+  <p>ESFI001 – Codificação de Sinais Multimídia (UFABC, 2026.3) · Prof. Celso Kurashima · Grupo 4, turma NA2</p>
+</header>
+<nav>
+  <a href="#loudness">1. Loudness</a><a href="#foa">2. Áudio espacial (FOA)</a><a href="#audio">3. Codificação de áudio</a><a href="#video">4. Codificação de vídeo</a><a href="#metodo">5. Método e arquivos</a>
+</nav>
+<main>
+<p>Esta página reúne as medições feitas sobre o material gravado na Feira de Inovação da Engenharia (08/12/2026). Todos os números foram calculados com os scripts do repositório <a href="https://github.com/Ogodoy6/csm-ei2026-grupo4">github.com/Ogodoy6/csm-ei2026-grupo4</a>, a partir dos arquivos originais da câmera, dos celulares e do gravador FOA. O relatório completo e os vídeos estão no <a href="https://sites.google.com/view/csm20263grupo4na2">Google Sites do grupo</a>.</p>
+
+<h2 id="loudness">1. Loudness dos vídeos entregues (ITU-R BS.1770-4)</h2>
+<p>Medimos cada vídeo final com o filtro <code>ebur128</code> do FFmpeg: loudness integrado (LUFS), faixa de loudness (LRA) e pico verdadeiro (dBTP). O alvo era −14 LUFS para falas e −16 LUFS para o ambiente, com pico verdadeiro abaixo de −1 dBTP.</p>
+<table>
+<tr><th>Vídeo</th><th>Alvo (LUFS)</th><th>Medido (LUFS)</th><th>Desvio (LU)</th><th>LRA (LU)</th><th>Pico verdadeiro (dBTP)</th></tr>
+<tr><td>Color Cap – apresentação</td><td>−14</td><td>−13,8</td><td>+0,2</td><td>2,1</td><td>−1,7</td></tr>
+<tr><td>AulaDesk – entrevista</td><td>−14</td><td>−14,1</td><td>−0,1</td><td>6,0</td><td>−1,1</td></tr>
+<tr><td>Ambiente da feira</td><td>−16</td><td>−16,1</td><td>−0,1</td><td>3,5</td><td>−2,2</td></tr>
+<tr><td>Entrevista com visitante</td><td>−14</td><td>−14,1</td><td>−0,1</td><td>1,5</td><td>−2,4</td></tr>
+<tr><td>Prof. Francisco Comarú</td><td>−14</td><td>−14,1</td><td>−0,1</td><td>1,8</td><td>−1,5</td></tr>
+<tr><td>Segurança do trabalho com IA</td><td>−14</td><td>−14,2</td><td>−0,2</td><td>1,2</td><td>−2,1</td></tr>
+<tr><td>LactiSense – estande 05</td><td>−14</td><td>−14,1</td><td>−0,1</td><td>2,3</td><td>−2,9</td></tr>
+<tr><td>Achei – apresentação</td><td>−14</td><td>−13,9</td><td>+0,1</td><td>1,6</td><td>−2,6</td></tr>
+</table>
+<p class="note">Dados: <code>experimento/loudness_entregas.csv</code>.</p>
+<div class="box"><b>Evidência</b>A primeira medição encontrou dois problemas nas exportações do DaVinci: o vídeo de ambiente saiu <b>mudo</b> (−91 dB em todo o arquivo, apesar da legenda “[Som ambiente…]”), e a entrevista do AulaDesk ficou em −17,6 LUFS, 3,6 LU abaixo do alvo. O primeiro foi refeito com o áudio da câmera e os mesmos cortes; o segundo foi renormalizado em duas passagens (<code>loudnorm</code> linear). Depois da correção, os oito vídeos ficaram a no máximo 0,2 LU do alvo.</div>
+<div class="box mc"><b>Microconclusão</b>Medir o arquivo exportado, e não só confiar na configuração do editor, foi o que revelou os dois erros. A entrevista do AulaDesk tem LRA de 6 LU, bem maior que as outras (1 a 2 LU), porque o som veio do gravador FOA, que capta a voz e a multidão em volta com mais dinâmica que os celulares.</div>
+
+<h2 id="foa">2. Áudio espacial: o gravador FOA na entrevista do AulaDesk</h2>
+<p>O gravador FOA (ambissônico de 1ª ordem, 4 canais AmbiX: W, Y, Z, X) registrou a entrevista no estande AulaDesk ao mesmo tempo que a câmera. O trecho usado começa 12,776 s depois do início do WAV, atraso encontrado por correlação cruzada (seção de sincronia do relatório). A análise usa o mesmo método do Lab 6: vetor intensidade na banda de voz (200 Hz a 4 kHz) para estimar a direção de chegada, e decodificação binaural com 17 alto-falantes virtuais e HRTF do KEMAR.</p>
+<figure><img src="fig/foa_auladesk_doa.png" alt="Mapa de azimute ao longo do tempo: nos primeiros 10 s a energia vem de trás; a partir de 20 s, concentra-se perto de 32 graus à direita da frente"><figcaption>Figura 1. Direção de chegada da energia ao longo do tempo. À direita, a energia total por direção. A fonte dominante está em −32° (frente-direita do gravador).</figcaption></figure>
+<p>Nos primeiros 10 s, quando o entrevistador abre a gravação, a energia vem de trás do gravador (≈ 170°). A partir de 20 s, quando o expositor do AulaDesk responde, a energia se concentra em <b>−32°</b>, à frente e à direita. A mudança de direção acompanha a troca de quem fala.</p>
+<figure><img src="fig/foa_auladesk_rotacoes_polar.png" alt="Quatro diagramas polares: o lobo de energia gira 90 graus a cada rotação"><figcaption>Figura 2. Energia por direção depois de girar o campo FOA em 0°, 90°, 180° e 270° (a partir de 20 s).</figcaption></figure>
+<table>
+<tr><th>Rotação do campo</th><th>Pico de energia</th><th>Passo medido</th><th>Diferença de nível binaural L−R (voz, 200 Hz–4 kHz)</th></tr>
+<tr><td>0°</td><td>−32°</td><td>—</td><td>−4,1 dB (fonte à direita)</td></tr>
+<tr><td>90°</td><td>+57°</td><td>89°</td><td>+4,9 dB (fonte à esquerda)</td></tr>
+<tr><td>180°</td><td>+147°</td><td>90°</td><td>+4,0 dB (esquerda, atrás)</td></tr>
+<tr><td>270°</td><td>−123°</td><td>90°</td><td>−5,2 dB (direita, atrás)</td></tr>
+</table>
+<h3>Ouça (use fones de ouvido)</h3>
+<div class="players">
+  <div>Som da câmera (estéreo comum)<audio controls preload="none" src="media/auladesk_camera.mp3"></audio></div>
+  <div>FOA → binaural, 0° (como gravado)<audio controls preload="none" src="media/foa_auladesk_binaural_rot000.mp3"></audio></div>
+  <div>FOA → binaural, campo girado 90°<audio controls preload="none" src="media/foa_auladesk_binaural_rot090.mp3"></audio></div>
+  <div>FOA → binaural, campo girado 180°<audio controls preload="none" src="media/foa_auladesk_binaural_rot180.mp3"></audio></div>
+  <div>FOA → binaural, campo girado 270°<audio controls preload="none" src="media/foa_auladesk_binaural_rot270.mp3"></audio></div>
+</div>
+<div class="box"><b>Evidência</b>O pico de energia andou 89°, 90° e 90° entre rotações sucessivas, e o sinal da diferença de nível binaural acompanhou o lado da fonte (direita → esquerda → esquerda → direita). A diferença ficou em ±4 a 5 dB, como no Lab 6; uma fonte real a 90° no mesmo HRTF produziria cerca de 12 dB.</div>
+<div class="box mc"><b>Microconclusão</b>O FOA guardou a direção de cada voz: entrevistador atrás, expositor à frente. Ao girar o campo, a voz “anda” em volta da cabeça sem que nada tenha sido regravado. A localização é larga, típica da 1ª ordem: só quatro canais, HRTF genérico e sem rastreamento da cabeça.</div>
+
+<h2 id="audio">3. Codificação de áudio com perdas: MP3 × AAC × Opus na voz da feira</h2>
+<p>Mesmo método do Lab 4, agora com voz gravada em ambiente ruidoso e taxas típicas de fala. A referência são 20 s da entrevista do AulaDesk em binaural (PCM 16 bits, 48 kHz, estéreo, 3 840 078 bytes, banda útil até 15,1 kHz), o único áudio sem compressão da cobertura. O Opus entra no lugar do Vorbis por ser o codec feito para voz na internet (WhatsApp, Meet, Discord).</p>
+<table>
+<tr><th>Codec</th><th>Taxa nominal (kbit/s)</th><th>Taxa efetiva (kbit/s)</th><th>Tamanho (bytes)</th><th>Redução vs WAV</th><th>Taxa de compressão</th><th>Banda até (kHz)</th><th>SNR de forma de onda (dB)</th></tr>
+<tr><td>MP3</td><td>24</td><td>32,2</td><td>80 397</td><td>97,91 %</td><td>47,8 : 1</td><td>4,7</td><td>10,7</td></tr>
+<tr><td>AAC</td><td>24</td><td>25,8</td><td>64 466</td><td>98,32 %</td><td>59,6 : 1</td><td>3,3</td><td>4,8</td></tr>
+<tr><td>Opus</td><td>24</td><td>26,2</td><td>65 596</td><td>98,29 %</td><td>58,5 : 1</td><td>15,7</td><td>4,8</td></tr>
+<tr><td>MP3</td><td>48</td><td>48,2</td><td>120 477</td><td>96,86 %</td><td>31,9 : 1</td><td>7,7</td><td>12,3</td></tr>
+<tr><td>AAC</td><td>48</td><td>50,0</td><td>125 011</td><td>96,74 %</td><td>30,7 : 1</td><td>8,4</td><td>10,8</td></tr>
+<tr><td>Opus</td><td>48</td><td>53,8</td><td>134 392</td><td>96,50 %</td><td>28,6 : 1</td><td>15,6</td><td>14,4</td></tr>
+<tr><td>MP3</td><td>96</td><td>96,3</td><td>240 813</td><td>93,73 %</td><td>15,9 : 1</td><td>14,6</td><td>18,0</td></tr>
+<tr><td>AAC</td><td>96</td><td>98,5</td><td>246 372</td><td>93,58 %</td><td>15,6 : 1</td><td>15,0</td><td>17,4</td></tr>
+<tr><td>Opus</td><td>96</td><td>108,0</td><td>270 059</td><td>92,97 %</td><td>14,2 : 1</td><td>15,6</td><td>20,1</td></tr>
+</table>
+<p class="note">Banda até: maior frequência em que a PSD média fica acima de −60 dB do pico. SNR com o atraso do codificador compensado por correlação cruzada. Dados: <code>experimento/metricas_audio.csv</code>.</p>
+<figure><img src="fig/audio_espectro_medio.png" alt="Espectro médio das versões em 24, 48 e 96 kbit/s"><figcaption>Figura 3. Espectro médio de cada versão. A linha pontilhada marca o limiar de −60 dB usado para a banda útil.</figcaption></figure>
+<figure><img src="fig/audio_espectrogramas.png" alt="Espectrogramas da referência e das versões a 24 kbit/s"><figcaption>Figura 4. Espectrogramas a 24 kbit/s. MP3 e AAC cortam tudo acima de 4,7 e 3,3 kHz; o Opus mantém a banda até ~15,6 kHz.</figcaption></figure>
+<h3>Ouça a 24 kbit/s</h3>
+<div class="players">
+  <div>Referência (FLAC, sem perdas)<audio controls preload="none" src="media/voz_referencia.flac"></audio></div>
+  <div>MP3 24 kbit/s<audio controls preload="none" src="media/mp3_24k.mp3"></audio></div>
+  <div>AAC 24 kbit/s<audio controls preload="none" src="media/aac_24k.m4a"></audio></div>
+  <div>Opus 24 kbit/s<audio controls preload="none" src="media/opus_24k.opus"></audio></div>
+</div>
+<div class="box"><b>Evidência</b>A 24 kbit/s, AAC e Opus geraram arquivos quase do mesmo tamanho (64 e 66 kB), mas o AAC cortou a banda em 3,3 kHz e o Opus manteve até 15,7 kHz. O MP3 não desceu de 32 kbit/s, mínimo do LAME para estéreo a 48 kHz. A SNR do Opus a 24 kbit/s é baixa (4,8 dB) mesmo com banda larga, porque ele reconstrói os agudos de forma paramétrica, sem copiar a forma de onda.</div>
+<div class="box mc"><b>Microconclusão</b>Para voz em taxa baixa, o Opus é o mais adequado dos três: no mesmo tamanho de arquivo, ele preserva os agudos da voz (consoantes como “s” e “f”), que o MP3 e o AAC eliminam ao cortar a banda. A partir de 96 kbit/s os três chegam perto da referência. Como no Lab 4, a SNR de forma de onda não prevê a qualidade percebida.</div>
+
+<h2 id="video">4. Codificação de vídeo: H.264 × H.265 × AV1</h2>
+<p>O mesmo trecho de 8 s da apresentação do Color Cap (1280×720, referência sem compressão) foi codificado em três codecs, variando o CRF. Medimos a taxa de bits e a qualidade objetiva contra o original (PSNR do canal Y e SSIM).</p>
+<figure><img src="fig/curvas_rd.png" alt="Curvas taxa-distorção: AV1 acima de H.265, que fica acima de H.264, em qualquer taxa"><figcaption>Figura 5. Curvas taxa-distorção (eixo de taxa em escala log). Mais à esquerda e mais alto é melhor.</figcaption></figure>
+<table>
+<tr><th>Codec</th><th>Taxa de bits</th><th>PSNR-Y</th><th>SSIM</th><th>Tempo de codificação</th></tr>
+<tr><td>H.264 (x264, CRF 33)</td><td>373 kbit/s</td><td>37,5 dB</td><td>0,968</td><td>2,1 s</td></tr>
+<tr><td>H.265 (x265, CRF 30)</td><td>355 kbit/s</td><td>40,0 dB</td><td>0,975</td><td>8,6 s</td></tr>
+<tr><td>AV1 (SVT-AV1, CRF 49)</td><td>276 kbit/s</td><td>40,6 dB</td><td>0,977</td><td>7,6 s</td></tr>
+</table>
+<figure><img src="fig/comparacao_visual.png" alt="Recorte do banner do Color Cap no original e nas versões H.264, H.265 e AV1"><figcaption>Figura 6. Recorte ampliado do mesmo quadro em cerca de 300 kbit/s.</figcaption></figure>
+<p class="note">Dados: <code>experimento/resultados.csv</code> e <code>experimento/bd_rate.json</code>.</p>
+<div class="box"><b>Evidência</b>BD-rate em relação ao H.264 (PSNR-Y): H.265 −50,4 % e AV1 −66,4 %. Na faixa de ~360 kbit/s, o H.265 ganhou 2,5 dB de PSNR; o AV1 foi melhor ainda com 26 % menos bits. O x265 levou de 3 a 5 vezes mais tempo que o x264.</div>
+<div class="box mc"><b>Microconclusão</b>Os codecs mais novos economizam metade ou mais dos bits, ao custo de mais processamento. Entregamos em H.264 pela compatibilidade: é o único dos três que toca em praticamente qualquer navegador, celular e TV.</div>
+
+<h2 id="metodo">5. Método, ferramentas e arquivos</h2>
+<table>
+<tr><th>Experimento</th><th>Script</th><th>Entrada</th><th>Saídas</th></tr>
+<tr><td>Loudness</td><td><code>ffmpeg -af ebur128=peak=true</code></td><td>8 vídeos finais</td><td><code>experimento/loudness_entregas.csv</code></td></tr>
+<tr><td>Direção de chegada FOA</td><td><code>scripts/foa_doa.py</code></td><td><code>180128_021.WAV</code> a partir de 12,776 s (78 s)</td><td>Figuras 1 e 2</td></tr>
+<tr><td>Rotação e binaural</td><td><code>scripts/foa_render.py</code></td><td>mesmo trecho + HRTF KEMAR (MIT)</td><td>4 versões binaurais (MP3 acima)</td></tr>
+<tr><td>Codificação de áudio</td><td><code>scripts/codificacao_audio.py</code></td><td>20 s da versão binaural 0°</td><td>Tabela, Figuras 3 e 4, <code>experimento/metricas_audio.csv</code></td></tr>
+<tr><td>Codificação de vídeo</td><td><code>scripts/comparacao_codecs.py</code></td><td><code>00036.MTS</code>, 40 s a 48 s, desentrelaçado</td><td>Figuras 5 e 6, <code>experimento/resultados.csv</code></td></tr>
+</table>
+<p class="note">Convenção de ângulos: Ambisonics (azimute positivo para a esquerda). Ferramentas: FFmpeg 6.1, Python (NumPy, SciPy, Matplotlib, soundfile), x264, x265, SVT-AV1, LAME, AAC nativo do FFmpeg e libopus.</p>
+</main>
+</body>
+</html>
