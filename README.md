@@ -79,7 +79,7 @@ O gravador começou 12.78 s ANTES do vídeo.
 5. Legendas importadas como trilha de legenda (`.srt`) e gravadas na imagem na exportação.
 6. Exportação em MP4 / H.264, 1080p.
 
-## 6. Codificação e taxa de bits (ligação com o Lab 7)
+## 6. Codificação e taxa de bits
 
 Medido com [`scripts/taxa_de_bits.py`](scripts/taxa_de_bits.py):
 
@@ -117,7 +117,7 @@ Medição com `ffmpeg -af ebur128=peak=true` em cada vídeo final ([`experimento
 
 ### 9.2 Áudio espacial (FOA) na entrevista do AulaDesk
 
-Direção de chegada pelo vetor intensidade (200 Hz–4 kHz) e decodificação binaural com HRTF KEMAR, como no Lab 6 ([`scripts/foa_doa.py`](scripts/foa_doa.py), [`scripts/foa_render.py`](scripts/foa_render.py)).
+Direção de chegada pelo vetor intensidade (200 Hz–4 kHz) e decodificação binaural com HRTF KEMAR ([`scripts/foa_doa.py`](scripts/foa_doa.py), [`scripts/foa_render.py`](scripts/foa_render.py)).
 
 ![Direção de chegada FOA](docs/fig/foa_auladesk_doa.png)
 
@@ -136,7 +136,7 @@ Direção de chegada pelo vetor intensidade (200 Hz–4 kHz) e decodificação b
 
 ![Espectrogramas a 24 kbit/s](docs/fig/audio_espectrogramas.png)
 
-No mesmo tamanho de arquivo, o Opus mantém a banda da voz até ~15,6 kHz, enquanto MP3 e AAC cortam acima de 4,7 e 3,3 kHz. Como no Lab 4, a SNR de forma de onda não acompanha a qualidade percebida.
+No mesmo tamanho de arquivo, o Opus mantém a banda da voz até ~15,6 kHz, enquanto MP3 e AAC cortam acima de 4,7 e 3,3 kHz. A SNR de forma de onda não acompanha a qualidade percebida.
 
 ### 9.4 Codificação de vídeo: H.264 × H.265 × AV1
 
